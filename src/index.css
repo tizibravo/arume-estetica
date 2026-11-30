@@ -10,11 +10,15 @@
     --ink-soft: #63564F;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-cream);
     color: var(--ink-espresso);
-    overflow-x: hidden;
   }
 
   h1, h2, h3, .font-editorial {

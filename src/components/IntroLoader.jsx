@@ -8,51 +8,38 @@ export default function IntroLoader({ onComplete }) {
   const [visible, setVisible] = useState(!prefersReducedMotion);
 
   useEffect(() => {
+    document.body.style.overflow = "";
+
     if (prefersReducedMotion) {
-      document.body.style.overflow = "";
       onComplete?.();
       return;
     }
 
-    document.body.style.overflow = "hidden";
-
     const hideTimer = setTimeout(() => {
       setVisible(false);
-    }, 1550);
-
-    // Seguro anti-bloqueo: garantiza que el scroll se libere siempre en móvil
-    const safetyUnlockTimer = setTimeout(() => {
-      document.body.style.overflow = "";
       onComplete?.();
-    }, 2500);
+    }, 1350);
 
     return () => {
       clearTimeout(hideTimer);
-      clearTimeout(safetyUnlockTimer);
-      document.body.style.overflow = "";
     };
   }, [prefersReducedMotion, onComplete]);
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        document.body.style.overflow = "";
-        onComplete?.();
-      }}
-    >
+    <AnimatePresence>
       {visible && (
         <motion.div
           key="arume-intro-curtain"
           initial={{ y: "0%" }}
           exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: LUXURY_EASE }}
+          transition={{ duration: 0.85, ease: LUXURY_EASE }}
           className="fixed inset-0 z-[100] bg-[#261F1C] text-[#FBF9F6] flex flex-col items-center justify-center px-6 select-none pointer-events-none"
           aria-hidden="true"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 0.35, scale: 1.1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{ duration: 1.1, ease: "easeOut" }}
             className="pointer-events-none absolute w-[320px] h-[320px] rounded-full bg-[#C4A998] blur-[110px]"
           />
 
@@ -71,7 +58,7 @@ export default function IntroLoader({ onComplete }) {
                 strokeWidth="1"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.9, ease: LUXURY_EASE }}
+                transition={{ duration: 0.8, ease: LUXURY_EASE }}
               />
               <motion.circle
                 cx="32"
@@ -82,7 +69,7 @@ export default function IntroLoader({ onComplete }) {
                 strokeOpacity="0.55"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 0.55 }}
-                transition={{ duration: 0.9, delay: 0.1, ease: LUXURY_EASE }}
+                transition={{ duration: 0.8, delay: 0.08, ease: LUXURY_EASE }}
               />
               <motion.path
                 d="M19.5 45.5C24.2 44.2 27.6 38.4 30.8 29.2L34.2 18.5"
@@ -91,7 +78,7 @@ export default function IntroLoader({ onComplete }) {
                 strokeLinecap="square"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 0.75, delay: 0.25, ease: LUXURY_EASE }}
+                transition={{ duration: 0.65, delay: 0.2, ease: LUXURY_EASE }}
               />
               <motion.path
                 d="M33.2 18.5L43.2 45.5M26.5 36.2H39.6"
@@ -100,7 +87,7 @@ export default function IntroLoader({ onComplete }) {
                 strokeLinecap="square"
                 initial={{ pathLength: 0 }}
                 animate={{ pathLength: 1 }}
-                transition={{ duration: 0.75, delay: 0.4, ease: LUXURY_EASE }}
+                transition={{ duration: 0.65, delay: 0.35, ease: LUXURY_EASE }}
               />
             </svg>
 
@@ -108,7 +95,7 @@ export default function IntroLoader({ onComplete }) {
               <motion.p
                 initial={{ y: "100%", opacity: 0 }}
                 animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.65, delay: 0.5, ease: LUXURY_EASE }}
+                transition={{ duration: 0.6, delay: 0.45, ease: LUXURY_EASE }}
                 className="font-editorial text-3xl sm:text-4xl tracking-[0.22em] uppercase text-[#FBF9F6]"
               >
                 {CLINIC_INFO.name}
@@ -118,7 +105,7 @@ export default function IntroLoader({ onComplete }) {
             <motion.p
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 0.8, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.72, ease: "easeOut" }}
+              transition={{ duration: 0.55, delay: 0.65, ease: "easeOut" }}
               className="text-[11px] tracking-[0.26em] uppercase text-[#C4A998] mt-2"
             >
               {CLINIC_INFO.subtitle} · Pergamino
@@ -128,7 +115,7 @@ export default function IntroLoader({ onComplete }) {
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
-                transition={{ duration: 1.35, ease: LUXURY_EASE }}
+                transition={{ duration: 1.2, ease: LUXURY_EASE }}
                 className="w-full h-full bg-[#C4A998]"
               />
             </div>
