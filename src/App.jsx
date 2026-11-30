@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Lenis from "lenis";
 import IntroLoader from "./components/IntroLoader";
 import Navbar from "./components/Navbar";
@@ -12,8 +13,9 @@ import AppointmentBuilder from "./components/AppointmentBuilder";
 import FaqSection from "./components/FaqSection";
 import ClosingFooter from "./components/ClosingFooter";
 import { ScrollProgressBar } from "./components/ReactBitsPrimitives";
+import ReviewPage from "./pages/ReviewPage";
 
-export default function App() {
+function LandingPage() {
   const [introFinished, setIntroFinished] = useState(false);
   const [preBooking, setPreBooking] = useState({
     specialty: "",
@@ -31,7 +33,6 @@ export default function App() {
       navigator.maxTouchPoints > 0 ||
       window.innerWidth < 900;
 
-    // En celulares usamos el scroll nativo del sistema operativo para evitar bloqueos táctiles
     if (prefersReducedMotion || isTouchDevice) return;
 
     const lenis = new Lenis({
@@ -75,5 +76,18 @@ export default function App() {
       </main>
       <ClosingFooter />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/resena" element={<ReviewPage />} />
+        <Route path="/reseña" element={<Navigate to="/resena" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

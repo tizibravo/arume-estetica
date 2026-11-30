@@ -9,7 +9,10 @@ export const CLINIC_INFO = {
   instagramUrl: "https://www.instagram.com/arume.estetica/",
   // Reemplazar con el número real de Arumé (formato internacional sin + ni espacios)
   whatsappNumber: "5492477000000",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Castelli+145+Pergamino+Buenos+Aires",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Castelli+145+Pergamino+Buenos+Aires",
+  googleReviewUrl:
+    "https://search.google.com/local/writereview?placeid=ChIJ2aYshGS1uZURbe1cabgw_iY",
 };
 
 export function buildWhatsAppLink(message) {
