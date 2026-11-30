@@ -9,18 +9,26 @@ export default function IntroLoader({ onComplete }) {
 
   useEffect(() => {
     if (prefersReducedMotion) {
+      document.body.style.overflow = "";
       onComplete?.();
       return;
     }
 
     document.body.style.overflow = "hidden";
 
-    const timer = setTimeout(() => {
+    const hideTimer = setTimeout(() => {
       setVisible(false);
     }, 1550);
 
+    // Seguro anti-bloqueo: garantiza que el scroll se libere siempre en móvil
+    const safetyUnlockTimer = setTimeout(() => {
+      document.body.style.overflow = "";
+      onComplete?.();
+    }, 2500);
+
     return () => {
-      clearTimeout(timer);
+      clearTimeout(hideTimer);
+      clearTimeout(safetyUnlockTimer);
       document.body.style.overflow = "";
     };
   }, [prefersReducedMotion, onComplete]);
@@ -38,10 +46,9 @@ export default function IntroLoader({ onComplete }) {
           initial={{ y: "0%" }}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.9, ease: LUXURY_EASE }}
-          className="fixed inset-0 z-[100] bg-[#261F1C] text-[#FBF9F6] flex flex-col items-center justify-center px-6 select-none"
+          className="fixed inset-0 z-[100] bg-[#261F1C] text-[#FBF9F6] flex flex-col items-center justify-center px-6 select-none pointer-events-none"
           aria-hidden="true"
         >
-          {/* Aura cálida detrás del monograma */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 0.35, scale: 1.1 }}
@@ -50,7 +57,6 @@ export default function IntroLoader({ onComplete }) {
           />
 
           <div className="relative z-10 flex flex-col items-center">
-            {/* Monograma Arumé dibujándose trazo a trazo */}
             <svg
               viewBox="0 0 64 64"
               fill="none"
@@ -98,7 +104,6 @@ export default function IntroLoader({ onComplete }) {
               />
             </svg>
 
-            {/* Marca revelada desde máscara */}
             <div className="overflow-hidden">
               <motion.p
                 initial={{ y: "100%", opacity: 0 }}
@@ -119,7 +124,6 @@ export default function IntroLoader({ onComplete }) {
               {CLINIC_INFO.subtitle} · Pergamino
             </motion.p>
 
-            {/* Línea fina de carga */}
             <div className="w-36 h-[1px] bg-[#FBF9F6]/15 mt-7 overflow-hidden">
               <motion.div
                 initial={{ x: "-100%" }}

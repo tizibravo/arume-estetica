@@ -26,14 +26,19 @@ export default function App() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) return;
+    const isTouchDevice =
+      "ontouchstart" in window ||
+      navigator.maxTouchPoints > 0 ||
+      window.innerWidth < 900;
+
+    // En celulares usamos el scroll nativo del sistema operativo para evitar bloqueos táctiles
+    if (prefersReducedMotion || isTouchDevice) return;
 
     const lenis = new Lenis({
       duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
     });
 
     let rafId;
