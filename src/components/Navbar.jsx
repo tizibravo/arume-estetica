@@ -38,13 +38,12 @@ export default function Navbar({ onSelectPreBooking }) {
       className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 pt-4"
     >
       <div
-        className={`max-w-[1320px] mx-auto px-5 sm:px-8 h-18 rounded-full transition-all duration-500 grid grid-cols-2 min-[900px]:grid-cols-3 items-center ${
+        className={`max-w-[1320px] mx-auto px-5 sm:px-8 h-18 rounded-full transition-colors duration-300 grid grid-cols-2 min-[900px]:grid-cols-3 items-center ${
           scrolled || menuOpen
-            ? "bg-[#FBF9F6]/90 backdrop-blur-md text-[#261F1C] shadow-[0_12px_40px_-15px_rgba(38,31,28,0.14)] border border-[#261F1C]/10"
-            : "bg-[#261F1C]/25 backdrop-blur-md text-[#FBF9F6] border border-[#FBF9F6]/20"
+            ? "bg-[#FBF9F6]/96 min-[900px]:bg-[#FBF9F6]/90 min-[900px]:backdrop-blur-md text-[#261F1C] shadow-[0_12px_40px_-15px_rgba(38,31,28,0.14)] border border-[#261F1C]/10"
+            : "bg-[#261F1C]/75 min-[900px]:bg-[#261F1C]/25 min-[900px]:backdrop-blur-md text-[#FBF9F6] border border-[#FBF9F6]/20"
         }`}
       >
-        {/* Izquierda: Enlaces */}
         <nav className="hidden min-[900px]:flex items-center gap-7 text-[13px] tracking-[0.03em]">
           {navLinks.map((link) => (
             <a
@@ -58,7 +57,6 @@ export default function Navbar({ onSelectPreBooking }) {
           ))}
         </nav>
 
-        {/* Centro: Monograma y Marca */}
         <a
           href="#inicio"
           className="flex items-center gap-3 min-[900px]:justify-center group"
@@ -75,7 +73,6 @@ export default function Navbar({ onSelectPreBooking }) {
           </div>
         </a>
 
-        {/* Derecha: Dirección + Magnetic CTA */}
         <div className="hidden min-[900px]:flex items-center justify-end gap-5">
           <a
             href="#ubicacion"
@@ -98,7 +95,6 @@ export default function Navbar({ onSelectPreBooking }) {
           </MagneticButton>
         </div>
 
-        {/* Botón menú móvil */}
         <div className="flex min-[900px]:hidden justify-end">
           <button
             type="button"
@@ -111,7 +107,6 @@ export default function Navbar({ onSelectPreBooking }) {
         </div>
       </div>
 
-      {/* Menú móvil desplegable */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -119,7 +114,7 @@ export default function Navbar({ onSelectPreBooking }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.25 }}
-            className="min-[900px]:hidden mt-2 rounded-3xl bg-[#FBF9F6]/95 backdrop-blur-xl text-[#261F1C] p-6 shadow-2xl border border-[#261F1C]/10 flex flex-col gap-5"
+            className="min-[900px]:hidden mt-2 rounded-3xl bg-[#FBF9F6] text-[#261F1C] p-6 shadow-2xl border border-[#261F1C]/10 flex flex-col gap-5"
           >
             <nav className="flex flex-col divide-y divide-[#261F1C]/10">
               {navLinks.map((link) => (

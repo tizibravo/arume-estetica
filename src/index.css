@@ -42,13 +42,14 @@
   display: flex;
   width: max-content;
   animation: marqueeScroll 36s linear infinite;
+  will-change: transform;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Resplandor ambiental lento */
+/* Resplandor ambiental lento (solo escritorio para mantener 60fps en móvil) */
 @keyframes floatGlow {
   0%, 100% {
     transform: translate(0px, 0px) scale(1);
@@ -58,8 +59,11 @@
   }
 }
 
-.ambient-orb {
-  animation: floatGlow 12s ease-in-out infinite;
+@media (min-width: 900px) {
+  .ambient-orb {
+    animation: floatGlow 12s ease-in-out infinite;
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

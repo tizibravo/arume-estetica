@@ -37,7 +37,7 @@ export function SpotlightCard({
   const [opacity, setOpacity] = useState(0);
 
   const handleMouseMove = (e) => {
-    if (!divRef.current) return;
+    if (!divRef.current || window.innerWidth < 900) return;
     const rect = divRef.current.getBoundingClientRect();
     setPosition({
       x: e.clientX - rect.left,
@@ -49,14 +49,16 @@ export function SpotlightCard({
     <div
       ref={divRef}
       onMouseMove={handleMouseMove}
-      onMouseEnter={() => setOpacity(1)}
+      onMouseEnter={() => {
+        if (window.innerWidth >= 900) setOpacity(1);
+      }}
       onMouseLeave={() => setOpacity(0)}
       onClick={onClick}
-      className={`relative overflow-hidden rounded-3xl border border-[#261F1C]/10 bg-[#FBF9F6] transition-all duration-500 hover:border-[#C4A998]/85 hover:-translate-y-1 hover:shadow-[0_24px_55px_-18px_rgba(38,31,28,0.14)] ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-[#261F1C]/10 bg-[#FBF9F6] transition-all duration-500 hover:border-[#C4A998]/85 min-[900px]:hover:-translate-y-1 hover:shadow-[0_24px_55px_-18px_rgba(38,31,28,0.14)] ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px transition-opacity duration-500"
+        className="hidden min-[900px]:block pointer-events-none absolute -inset-px transition-opacity duration-500"
         style={{
           opacity,
           background: `radial-gradient(540px circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 45%)`,
@@ -74,6 +76,7 @@ export function BlurText({
   as: Component = "h2",
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 900;
   const words = text.split(" ");
 
   if (prefersReducedMotion) {
@@ -83,20 +86,32 @@ export function BlurText({
   return (
     <Component className={className}>
       {words.map((word, i) => (
-        <motion.span
+        <span
           key={`${word}-${i}`}
-          initial={{ opacity: 0, filter: "blur(8px)", y: 22 }}
-          whileInView={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{
-            duration: 0.75,
-            ease: LUXURY_EASE,
-            delay: delayOffset + i * 0.06,
-          }}
-          className="inline-block mr-[0.26em] will-change-transform"
+          className="inline-block overflow-hidden align-bottom mr-[0.26em] pb-[0.06em]"
         >
-          {word}
-        </motion.span>
+          <motion.span
+            initial={
+              isMobile
+                ? { opacity: 0, y: "85%" }
+                : { opacity: 0, filter: "blur(8px)", y: 20 }
+            }
+            whileInView={
+              isMobile
+                ? { opacity: 1, y: "0%" }
+                : { opacity: 1, filter: "blur(0px)", y: 0 }
+            }
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{
+              duration: isMobile ? 0.6 : 0.75,
+              ease: LUXURY_EASE,
+              delay: delayOffset + Math.min(i, 6) * 0.045,
+            }}
+            className="inline-block will-change-transform"
+          >
+            {word}
+          </motion.span>
+        </span>
       ))}
     </Component>
   );
@@ -116,7 +131,7 @@ export function MagneticButton({
   const prefersReducedMotion = useReducedMotion();
 
   const handleMouseMove = (e) => {
-    if (prefersReducedMotion || !ref.current) return;
+    if (prefersReducedMotion || window.innerWidth < 900 || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
@@ -158,9 +173,10 @@ export function FadeUpBlock({
   children,
   className = "",
   delay = 0,
-  yOffset = 38,
+  yOffset = 28,
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 900;
 
   if (prefersReducedMotion) {
     return <div className={className}>{children}</div>;
@@ -168,12 +184,12 @@ export function FadeUpBlock({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: yOffset, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-70px" }}
+      initial={{ opacity: 0, y: isMobile ? 18 : yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-45px" }}
       transition={{
-        duration: 0.85,
-        delay,
+        duration: isMobile ? 0.6 : 0.8,
+        delay: isMobile ? Math.min(delay, 0.15) : delay,
         ease: LUXURY_EASE,
       }}
       className={`will-change-transform ${className}`}
@@ -191,13 +207,14 @@ export function ParallaxMedia({
 }) {
   const containerRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 900;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   return (
     <div ref={containerRef} className={`overflow-hidden relative ${className}`}>
@@ -205,7 +222,9 @@ export function ParallaxMedia({
         src={src}
         alt={alt}
         loading="lazy"
-        style={prefersReducedMotion ? undefined : { y, scale: 1.15 }}
+        style={
+          prefersReducedMotion || isMobile ? undefined : { y, scale: 1.14 }
+        }
         className={`w-full h-full object-cover will-change-transform ${imgClassName}`}
       />
     </div>
